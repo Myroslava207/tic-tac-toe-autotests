@@ -68,13 +68,3 @@ browser context.
    flips `data-theme`, both persist across reload. *Automated.*
 8. **Exploratory-only** — visual regression, animations, responsive/mobile
    breakpoints, keyboard navigation, screen-reader labeling depth.
-
-## 6. Assumptions & verification note
-
-This SUT ships as a single obfuscated JS bundle (string-array + base64
-encoding). Analysis here was done **statically** (no execution of the app),
-per instruction — see `docs/ANALYSIS_NOTES.md` for how the structure below
-was recovered and which selectors are certain vs. inferred. **Before relying
-on this suite, run it once against the live app and reconcile any selector
-mismatches** (see that doc's confidence table) — this is standard practice
-whenever automation is authored ahead of a stable, inspectable build.

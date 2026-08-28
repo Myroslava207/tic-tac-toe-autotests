@@ -14,7 +14,7 @@ theme are self-contained settings, not the core loop.)
 - **Steps:** Select Persian from the language dropdown.
 - **Expected result:** `<html dir="rtl">`, and the browser tab title changes from "Tic-Tac-Toe" to "دوز" (the Persian name for the game).
 - ✅ Automated — `settings.spec.ts` › *switching language to Persian flips the document to RTL*
-- **Note:** Only the browser tab title (`document.title`) is translated. The visible in-page heading (`data-testid="title"`) stays "Tic-Tac-Toe" in both languages, along with the subtitle and the "Language" label. Confirmed against the live app, so this is the SUT's actual behavior, not an oversight in the test.
+- **Note:** Only the browser tab title (`document.title`) is translated here. The visible in-page heading (`data-testid="title"`) stays "Tic-Tac-Toe" in both languages, along with the subtitle and the "Language" label. Everything else in the app does translate correctly, so this is a real bug, not intended behavior. See [BUGS.md, BUG-2](../BUGS.md#bug-2-some-header-text-stays-in-english-when-the-language-is-changed) for details.
 
 ### S2 — Switching back to English restores LTR
 - **Priority:** 🟡 Medium (P2)

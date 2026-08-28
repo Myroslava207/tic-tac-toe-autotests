@@ -4,6 +4,9 @@ Concrete cases derived from `TEST_PLAN.md`, one file per feature area. Each
 case has an ID, a **priority**, preconditions, numbered steps, and the
 expected result.
 
+Defects found while writing and running these cases are tracked separately
+in [BUGS.md](BUGS.md), not mixed into the case list below.
+
 **Automated** cases link straight to the `test()` that implements them — the
 test title is the case's "expected result" turned into an assertion, so you
 can find either from the other. **Exploratory** cases are intentionally not

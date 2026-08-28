@@ -78,8 +78,8 @@ list gets reordered.
 ### A8 — Name length boundaries
 - **Priority:** ⚪ Low (P3)
 - **Steps:** Try a 1-character name, a very long name (100+ chars), and a name containing emoji/non-Latin unicode.
-- **Expected result:** Min-length validation rejects too-short names (confirmed: `minlength` is enforced); upper bound and unicode handling are unconfirmed.
-- ⬜ Exploratory — boundary/unicode behavior not yet observed against the live app.
+- **Expected result:** Min-length validation rejects too-short names (confirmed: `minlength` is enforced). A long name should either be rejected or truncated so it doesn't break the layout. Unicode handling is unconfirmed.
+- ⬜ Exploratory — unicode handling not yet observed against the live app. The upper-length bound is confirmed, and it's a real bug: there is no `maxlength` on the input at all, and an accepted long name breaks the page layout. See [BUGS.md, BUG-3](../BUGS.md#bug-3-a-very-long-display-name-breaks-the-whole-page-layout) for details.
 
 ---
 

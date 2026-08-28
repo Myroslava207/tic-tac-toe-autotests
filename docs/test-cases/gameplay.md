@@ -86,7 +86,7 @@ list gets reordered.
   2. Select Hard, then Easy, then Medium (deliberately not in listed order), checking after each selection that it actually applied.
 - **Expected result:** Options are exactly `easy`, `medium`, `hard`; switching to any one of them updates the selector's value to match — the selection isn't ignored or stuck on a previous level.
 - ✅ Automated — `game.spec.ts` › *the difficulty selector offers, and correctly switches between, all three levels*
-- **Note:** Raised from Medium to High — adjustable difficulty is a core, advertised feature of this game, not a cosmetic setting. It's not enough for the right options to just be *listed*; switching between them has to actually work, or a player choosing "Hard" could silently still be playing Easy. That's direct user-facing friction on a primary control, same category as G3/G5.
+- **Note:** Raised from Medium to High — adjustable difficulty is a core, advertised feature of this game, not a cosmetic setting. It's not enough for the right options to just be *listed*; switching between them has to actually work, or a player choosing "Hard" could silently still be playing Easy. That's direct user-facing friction on a primary control, same category as G3/G5. This case only covers switching with no game in progress. Switching mid-game prompts a native confirmation dialog ("Change difficulty and start a new game?") and, if accepted, applies the new difficulty and resets the board — confirmed working correctly, not covered by an automated test yet.
 
 ## 🟡 Medium
 
@@ -96,6 +96,7 @@ list gets reordered.
 - **Steps:** Click "Hint".
 - **Expected result:** At least one empty cell becomes highlighted (`is-hint`).
 - ✅ Automated — `game.spec.ts` › *the hint button highlights a suggested cell when it is the human turn*
+- **Note:** Scoped to the first hint on an empty board on purpose. Later in a game, hint sometimes highlights a cell that is already filled. See [BUGS.md, BUG-1](../BUGS.md#bug-1-hint-sometimes-points-at-a-cell-that-is-already-filled) for details.
 
 ### G14 — Each difficulty level supports a complete, valid game
 - **Priority:** 🟡 Medium (P2)
